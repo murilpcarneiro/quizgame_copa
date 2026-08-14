@@ -36,10 +36,51 @@ lib/
 > As bandeiras são carregadas pela internet (nenhum arquivo de imagem fica no
 > projeto), então o celular/emulador precisa estar conectado.
 
-## Como rodar
+## Configurando o ambiente (do zero)
 
-Pré-requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install)
-instalado e um emulador Android (ou celular físico com depuração USB ativada).
+Pra rodar este projeto você precisa de 3 ferramentas. Instale nesta ordem,
+pelos sites oficiais:
+
+### 1. Git
+- Site oficial: [git-scm.com/download/win](https://git-scm.com/download/win)
+- Baixe o instalador, rode com as opções padrão (next, next, next).
+
+### 2. Android Studio (traz o Android SDK, o AVD Manager e o Java embutidos)
+- Site oficial: [developer.android.com/studio](https://developer.android.com/studio)
+- Guia oficial de instalação: [developer.android.com/studio/install](https://developer.android.com/studio/install)
+- Depois de instalar, abra o Android Studio uma vez: na primeira execução ele
+  mostra um assistente ("Setup Wizard") que baixa o Android SDK, as licenças
+  e o `platform-tools` sozinho. Deixe ele terminar.
+- Para testar num emulador: **Tools → Device Manager → Create Device**,
+  escolha um aparelho (ex: Pixel 6) e uma imagem de sistema Android recente.
+- Para testar num celular físico: ative "Opções do desenvolvedor" e
+  "Depuração USB" no Android, e conecte por cabo.
+
+### 3. Flutter SDK
+- Site oficial: [docs.flutter.dev/get-started/install/windows](https://docs.flutter.dev/get-started/install/windows)
+- Instalação manual (baixar o `.zip` do SDK): [docs.flutter.dev/install/manual](https://docs.flutter.dev/install/manual)
+- Depois de extrair, adicione a pasta `flutter\bin` na variável de ambiente
+  `PATH` do Windows (o próprio guia oficial explica o passo a passo).
+
+### Conferindo se está tudo certo
+
+Abra um terminal novo (importante: novo, pra ler o PATH atualizado) e rode:
+
+```bash
+flutter doctor
+```
+
+Ele lista o que falta configurar, se algo faltar. Rode `flutter doctor` de
+novo depois de resolver cada item até tudo aparecer com ✓.
+
+> **Nota**: o Android Studio já vem com um Java (JBR) embutido, então
+> normalmente você não precisa instalar um JDK separado. Se o `flutter build`
+> falhar com erro relacionado a `jlink`/`androidJdkImage` (incompatibilidade
+> entre uma versão de Java muito nova e o Gradle), instale um JDK 17 pelo
+> [Eclipse Adoptium](https://adoptium.net/) e aponte o Flutter pra ele com
+> `flutter config --jdk-dir="<caminho-do-jdk-17>"`.
+
+## Como rodar
 
 ```bash
 git clone <url-do-repositorio>
@@ -47,6 +88,8 @@ cd copa
 flutter pub get
 flutter run
 ```
+
+Escolha o emulador (já aberto) ou o celular conectado quando o comando pedir.
 
 ## Personalizar
 
